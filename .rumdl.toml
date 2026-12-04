@@ -1,0 +1,4 @@
+[global]
+# one paragraph per line, without hard wraps (DOC-06)
+disable = ["MD013", "MD057"]
+exclude = ["LICENSE.md"]

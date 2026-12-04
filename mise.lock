@@ -111,12 +111,6 @@ url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-arm64"
 url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012783"
 provenance = "github-attestations"
 
-[[tools."npm:markdownlint-cli"]]
-version = "0.50.1"
-aube = { path = ".mise/locks/npm-markdownlint-cli/0.50.1", digest = "sha256:0ebac83f9b7ae163eb2578262d9c62044e0eb54972976fce7d7b1fac29ebfe85" }
-backend = "npm:markdownlint-cli"
-specifiers = ["0.50.1"]
-
 [[tools.pulumi]]
 version = "3.279.0"
 backend = "aqua:pulumi/pulumi"
@@ -139,6 +133,29 @@ checksum = "sha256:7d2f8818e50a16c746a661fd15687f883e3aa45a4121c2af972c37d2d9de3
 url = "https://github.com/pulumi/pulumi/releases/download/v3.279.0/pulumi-v3.279.0-darwin-arm64.tar.gz"
 url_api = "https://api.github.com/repos/pulumi/pulumi/releases/assets/821680735"
 provenance = "cosign"
+
+[[tools.rumdl]]
+version = "0.3.10"
+backend = "aqua:rvben/rumdl"
+specifiers = ["0.3.10"]
+
+[tools.rumdl."platforms.linux-arm64"]
+checksum = "sha256:6a2024ebd2841034e311e6447196a1a669ba089f1949fd3ae444305edd4b66c7"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471375"
+provenance = "github-attestations"
+
+[tools.rumdl."platforms.linux-x64"]
+checksum = "sha256:21d03418add1dee37337fab0efd956db6797454c28626978d104219b946616fd"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471374"
+provenance = "github-attestations"
+
+[tools.rumdl."platforms.macos-arm64"]
+checksum = "sha256:cc4980510625d9e676aa54608f0fdb3f50a157b7791cf4cef64994b11646bbe5"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471385"
+provenance = "github-attestations"
 
 [[tools.shellcheck]]
 version = "0.12.0"
