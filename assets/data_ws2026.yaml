@@ -158,7 +158,10 @@ repositories:
     pulumi: false
     terraform: false
     harbor: true
-    requiredChecks: []
+    requiredChecks:
+      - conform-commits
+      - gradle-check
+      - hadolint
   - name: group-a-frontend
     enabled: false
     service: frontend
