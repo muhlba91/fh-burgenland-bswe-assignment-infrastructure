@@ -1,6 +1,6 @@
 module github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/muhlba91/pulumi-shared-library v0.0.0-20261208163631-5c82ce2941c5
