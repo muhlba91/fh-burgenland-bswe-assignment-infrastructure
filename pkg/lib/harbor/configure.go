@@ -1,17 +1,18 @@
 package harbor
 
 import (
+	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
+	"github.com/pulumi/pulumi-gitlab/sdk/v10/go/gitlab"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/pulumiverse/pulumi-harbor/sdk/v3/go/harbor"
+	"github.com/rs/zerolog/log"
+
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/harbor/auth"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/harbor/group"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/harbor/project"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/harbor/robot"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/stack"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/feature"
-	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
-	"github.com/pulumi/pulumi-gitlab/sdk/v10/go/gitlab"
-	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/pulumiverse/pulumi-harbor/sdk/v3/go/harbor"
-	"github.com/rs/zerolog/log"
 )
 
 // Configure sets up the Harbor configuration, including authentication, groups, projects, and robot accounts.

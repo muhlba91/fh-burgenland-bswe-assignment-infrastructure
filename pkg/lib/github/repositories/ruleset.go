@@ -6,10 +6,11 @@ import (
 	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/repository"
 	libRuleset "github.com/muhlba91/pulumi-shared-library/pkg/lib/github/ruleset"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
+
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/repository"
 )
 
 // createRuleset creates a branch ruleset for the given repository based on the provided configuration.

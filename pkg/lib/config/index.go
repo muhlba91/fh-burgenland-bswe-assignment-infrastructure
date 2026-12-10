@@ -8,10 +8,11 @@ import (
 	ghConfig "github.com/pulumi/pulumi-github/sdk/v6/go/github/config"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 
+	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
+
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/classroom"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/stack"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/data"
-	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 )
 
 //nolint:gochecknoglobals // global configuration is acceptable here

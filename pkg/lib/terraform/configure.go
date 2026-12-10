@@ -3,16 +3,17 @@ package terraform
 import (
 	"fmt"
 
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/repository"
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/feature"
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/secret"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/aws/s3/bucket"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
 	"github.com/pulumi/pulumi-gitlab/sdk/v10/go/gitlab"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/repository"
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/feature"
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/secret"
 )
 
 // Configure configures Terraform resources.

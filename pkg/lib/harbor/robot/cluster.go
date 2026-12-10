@@ -6,11 +6,12 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/vault/secret"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/encoding"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/pulumiverse/pulumi-harbor/sdk/v3/go/harbor"
+
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
 )
 
 // CreateCluster configures the cluster-level Harbor robot account.

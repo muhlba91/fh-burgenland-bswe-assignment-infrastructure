@@ -4,9 +4,6 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/repository"
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/secret"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/aws/iam/policy"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/aws/iam/role"
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/random"
@@ -14,6 +11,10 @@ import (
 	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
 	"github.com/pulumi/pulumi-gitlab/sdk/v10/go/gitlab"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/repository"
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/secret"
 )
 
 // createAccountIAM creates AWS IAM roles for Continuous Integration for the specified repository account.

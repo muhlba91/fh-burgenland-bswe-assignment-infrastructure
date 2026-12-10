@@ -1,6 +1,12 @@
 package main
 
 import (
+	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
+	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
+	"github.com/pulumi/pulumi-gitlab/sdk/v10/go/gitlab"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/rs/zerolog/log"
+
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/aws"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
 	ghRepositories "github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/github/repositories"
@@ -12,11 +18,6 @@ import (
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/repository"
 	teamConf "github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/team"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/export"
-	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
-	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
-	"github.com/pulumi/pulumi-gitlab/sdk/v10/go/gitlab"
-	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/rs/zerolog/log"
 )
 
 // main is the entry point of the Pulumi program.

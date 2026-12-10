@@ -3,14 +3,15 @@ package secret
 import (
 	"fmt"
 
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/repository"
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/provider"
 	ghSecret "github.com/muhlba91/pulumi-shared-library/pkg/lib/github/actions/secret"
 	glSecret "github.com/muhlba91/pulumi-shared-library/pkg/lib/gitlab/actions/secret"
 	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
 	"github.com/pulumi/pulumi-gitlab/sdk/v10/go/gitlab"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/rs/zerolog/log"
+
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/repository"
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/provider"
 )
 
 // Write creates or updates a secret for the specified repository.

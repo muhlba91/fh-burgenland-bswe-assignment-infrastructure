@@ -6,9 +6,10 @@ import (
 	"github.com/pulumi/pulumi-gitlab/sdk/v10/go/gitlab"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 
+	libRuleset "github.com/muhlba91/pulumi-shared-library/pkg/lib/gitlab/ruleset"
+
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/repository"
-	libRuleset "github.com/muhlba91/pulumi-shared-library/pkg/lib/gitlab/ruleset"
 )
 
 //nolint:gochecknoglobals // variables required for ruleset creation

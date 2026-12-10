@@ -3,11 +3,12 @@ package team
 import (
 	"fmt"
 
-	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
-	teamConf "github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/team"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+
+	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
+	teamConf "github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/team"
 )
 
 // Create creates GitHub teams based on the provided configurations.

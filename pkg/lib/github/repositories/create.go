@@ -7,11 +7,12 @@ import (
 	"github.com/pulumi/pulumi-github/sdk/v6/go/github"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 
+	libRepo "github.com/muhlba91/pulumi-shared-library/pkg/lib/github/repository"
+	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
+
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/lib/config"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/model/config/repository"
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/provider"
-	libRepo "github.com/muhlba91/pulumi-shared-library/pkg/lib/github/repository"
-	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
 )
 
 // defaultVisibility is the default visibility for GitHub repositories.
