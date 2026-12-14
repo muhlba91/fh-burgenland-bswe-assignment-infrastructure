@@ -159,9 +159,19 @@ repositories:
     terraform: false
     harbor: true
     requiredChecks:
+    # Validation
       - conform-commits
       - gradle-check
+
+    # Build
       - hadolint
+      - build-jar
+      - build-image
+
+    # Security
+      - dependency_scanning
+      - trivy-scan
+      - secret_detection
   - name: group-a-frontend
     enabled: false
     service: frontend
