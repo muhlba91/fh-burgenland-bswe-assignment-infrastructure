@@ -16,6 +16,10 @@ This repository contains the automation for the required assignment infrastructu
 
 To create the services, a [Pulumi Stack](https://www.pulumi.com/docs/concepts/stack/) with the correct configuration needs to exists.
 
+The stack requires:
+
+- in the stack's AWS account, the IAM OIDC provider of each platform which hosts a repository with `aws: true`, created by [github-infrastructure](https://github.com/muhlba91/github-infrastructure) (`aws.account.<ACCOUNT_ID>.oidc`)
+
 The stack can be deployed via:
 
 ```bash
@@ -68,6 +72,7 @@ repositories:
   - name: name
     enabled: true # enables or disables the repository (optional, default: true)
     service: service # the service name
+    provider: github # the hosting platform, github or gitlab (optional, default: none)
     teams: # provides access to the repository
       - name: team-a
         role: developer
@@ -75,7 +80,7 @@ repositories:
         role: viewer
     approvers: 1 # the number of required approvers (optional, default: 1)
     deleteOnDestroy: false # deletes the repository on stack destroy (optional, default: false)
-    aws: false # creates and stores an AWS access key
+    aws: false # creates an OIDC CI role and stores AWS_IDENTITY_ROLE_ARN and AWS_REGION, skipped without a provider (optional, default: false)
     terraform: false # creates a Terraform backend bucket
     harbor: false # creates a Harbor project and robot accounts
     requiredChecks: [] # sets required checks for the repository
@@ -93,6 +98,14 @@ The following outputs are available after the stack has been created:
 - `repositories`: a list of all created repositories
 - `harbor.projects`: a list of all created Harbor projects
 - `harbor.robotAccounts`: a list of all created Harbor robot accounts
+
+GitLab CI jobs which assume an AWS role need an [ID token](https://docs.gitlab.com/ci/secrets/id_token_authentication/):
+
+```yaml
+id_tokens:
+  AWS_ID_TOKEN:
+    aud: https://gitlab.com
+```
 
 ---
 

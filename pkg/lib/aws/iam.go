@@ -1,7 +1,6 @@
 package aws
 
 import (
-	"encoding/json"
 	"fmt"
 
 	"github.com/muhlba91/pulumi-shared-library/pkg/lib/aws/iam/policy"
@@ -17,24 +16,31 @@ import (
 	"github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure/pkg/util/secret"
 )
 
+// identityProviders holds the values which the trust policies of the CI roles require.
+type identityProviders struct {
+	githubArn     string
+	githubOwnerID string
+	gitlabArn     string
+}
+
 // createAccountIAM creates AWS IAM roles for Continuous Integration for the specified repository account.
 // ctx: Pulumi context for resource management.
-// repository: The name of the GitHub repository for which to create the IAM role.
-// identityProviderArn: ARN of the AWS IAM Identity Provider for GitHub OIDC.
+// repository: The configuration of the repository for which to create the IAM role.
+// providers: Identity providers and IDs for the trust policy.
 // githubRepositories: Map of created GitHub repositories to ensure the repository exists before creating IAM roles.
 // gitlabRepositories: Map of created GitLab projects to ensure the project exists before creating IAM roles.
 func createAccountIAM(ctx *pulumi.Context,
 	repository *repository.Config,
-	identityProviderArn string,
+	providers *identityProviders,
 	githubRepositories map[string]*github.Repository,
 	gitlabRepositories map[string]*gitlab.Project,
-) pulumi.StringOutput {
+) (pulumi.StringOutput, error) {
 	tags := config.CommonLabels()
 	tags["organization"] = "fh-burgenland-bswe"
 
 	truncatedRepository := repository.Name[:min(maxRepositoryLength, len(repository.Name))]
 
-	postfix, _ := random.CreateString(
+	postfix, pfErr := random.CreateString(
 		ctx,
 		fmt.Sprintf("random-string-aws-iam-role-%s", repository.Name),
 		&random.StringOptions{
@@ -42,11 +48,24 @@ func createAccountIAM(ctx *pulumi.Context,
 			Special: false,
 		},
 	)
+	if pfErr != nil {
+		return pulumi.StringOutput{}, pfErr
+	}
 
-	ciRole, _ := createRole(ctx, repository.Name, identityProviderArn, tags, truncatedRepository, postfix.Text)
-	_ = createPolicy(ctx, repository.Name, ciRole, tags, truncatedRepository, postfix.Text)
+	trustDoc, tpErr := assumeRolePolicy(repository, providers, githubRepositories, gitlabRepositories)
+	if tpErr != nil {
+		return pulumi.StringOutput{}, tpErr
+	}
 
-	_ = secret.WriteUnmasked(
+	ciRole, cirErr := createRole(ctx, repository.Name, trustDoc, tags, truncatedRepository, postfix.Text)
+	if cirErr != nil {
+		return pulumi.StringOutput{}, cirErr
+	}
+	if polErr := createPolicy(ctx, repository.Name, ciRole, tags, truncatedRepository, postfix.Text); polErr != nil {
+		return pulumi.StringOutput{}, polErr
+	}
+
+	arnErr := secret.WriteUnmasked(
 		ctx,
 		repository,
 		githubRepositories,
@@ -54,7 +73,10 @@ func createAccountIAM(ctx *pulumi.Context,
 		"AWS_IDENTITY_ROLE_ARN",
 		ciRole.Arn,
 	)
-	_ = secret.WriteUnmasked(
+	if arnErr != nil {
+		return pulumi.StringOutput{}, arnErr
+	}
+	regErr := secret.WriteUnmasked(
 		ctx,
 		repository,
 		githubRepositories,
@@ -62,61 +84,69 @@ func createAccountIAM(ctx *pulumi.Context,
 		"AWS_REGION",
 		pulumi.String(config.AWSDefaultRegion),
 	)
+	if regErr != nil {
+		return pulumi.StringOutput{}, regErr
+	}
 
-	return ciRole.Arn
+	return ciRole.Arn, nil
+}
+
+// assumeRolePolicy builds the assume role policy for the platform which hosts the repository.
+// repository: The configuration of the repository.
+// providers: Identity providers and IDs for the trust policy.
+// githubRepositories: Map of created GitHub repositories.
+// gitlabRepositories: Map of created GitLab projects.
+func assumeRolePolicy(
+	repository *repository.Config,
+	providers *identityProviders,
+	githubRepositories map[string]*github.Repository,
+	gitlabRepositories map[string]*gitlab.Project,
+) (pulumi.StringOutput, error) {
+	if project, exists := gitlabRepositories[repository.Name]; exists {
+		doc, _ := project.PathWithNamespace.ApplyT(func(path string) (string, error) {
+			return gitlabTrustPolicy(providers.gitlabArn, path)
+		}).(pulumi.StringOutput)
+		return doc, nil
+	}
+
+	if repo, exists := githubRepositories[repository.Name]; exists {
+		doc, _ := pulumi.All(repo.Name, repo.RepoId).ApplyT(func(args []any) (string, error) {
+			name, _ := args[0].(string)
+			id, _ := args[1].(int)
+			return githubTrustPolicy(
+				providers.githubArn,
+				config.Classroom.Github.Owner,
+				providers.githubOwnerID,
+				name,
+				id,
+			)
+		}).(pulumi.StringOutput)
+		return doc, nil
+	}
+
+	return pulumi.StringOutput{}, fmt.Errorf("repository %q was not created on github or gitlab", repository.Name)
 }
 
 // createRole creates an AWS IAM role for Continuous Integration for the specified repository account.
 // ctx: Pulumi context for resource management.
-// repository: The name of the GitHub repository.
-// identityProviderArn: ARN of the AWS IAM Identity Provider for GitHub OIDC.
+// repository: The name of the repository.
+// trustDoc: The trust policy of the role.
 // tags: Tags to be applied to the IAM role.
 // truncatedRepository: Truncated name of the repository for naming purposes.
 // ciPostfix: Random postfix for ensuring unique role names.
 func createRole(ctx *pulumi.Context,
 	repository string,
-	identityProviderArn string,
+	trustDoc pulumi.StringInput,
 	tags map[string]string,
 	truncatedRepository string,
 	ciPostfix pulumi.StringOutput,
 ) (*iam.Role, error) {
-	//nolint:gosec // the token url is required for the trust relationship and does not contain any sensitive information
-	policyDoc, _ := json.Marshal(map[string]any{
-		"Version": "2012-10-17",
-		"Statement": []map[string]any{
-			{
-				"Effect": "Allow",
-				"Action": "sts:AssumeRoleWithWebIdentity",
-				"Principal": map[string]any{
-					"Federated": identityProviderArn,
-				},
-				"Condition": map[string]any{
-					"StringEquals": map[string]any{
-						"token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-					},
-					"StringLike": map[string]any{
-						"token.actions.githubusercontent.com:sub": fmt.Sprintf(
-							"repo:%s/%s:*",
-							config.Classroom.Github.Owner,
-							repository,
-						),
-					},
-				},
-			},
-		},
-	})
-
-	ciRole, cirErr := role.Create(ctx, repository, &role.CreateOptions{
+	return role.Create(ctx, repository, &role.CreateOptions{
 		Name:             pulumi.Sprintf("%s-%s", truncatedRepository, ciPostfix),
 		Description:      pulumi.Sprintf("%s GitHub Repository: %s", config.Classroom.Name, repository),
-		AssumeRolePolicy: pulumi.String(policyDoc),
+		AssumeRolePolicy: trustDoc,
 		Labels:           tags,
 	})
-	if cirErr != nil {
-		return nil, cirErr
-	}
-
-	return ciRole, nil
 }
 
 // createPolicy creates an AWS IAM policy for Continuous Integration for the specified repository account.
