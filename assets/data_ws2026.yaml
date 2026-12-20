@@ -301,15 +301,15 @@ repositories:
     harbor: true
     requiredChecks: []
   - name: group-d-frontend
-    enabled: false
+    enabled: true
     service: frontend
-    provider: none
+    provider: gitlab
     teams:
       - name: group-d
         role: developer
     approvers: 2
     aws: true
     pulumi: false
-    terraform: false
+    terraform: true
     harbor: false
     requiredChecks: []
