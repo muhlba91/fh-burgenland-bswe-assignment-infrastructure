@@ -1,11 +1,13 @@
 package repositories
 
 import (
+	"fmt"
 	"sort"
 	"strconv"
 
 	"github.com/pulumi/pulumi-gitlab/sdk/v10/go/gitlab"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/rs/zerolog/log"
 
 	libRepo "github.com/muhlba91/pulumi-shared-library/pkg/lib/gitlab/repository"
 	"github.com/muhlba91/pulumi-shared-library/pkg/util/defaults"
@@ -63,15 +65,10 @@ func create(
 	}
 	sort.Strings(topics)
 
-	var owner pulumi.IntOutput
-	for _, team := range repository.Teams {
-		if team.Role == "owner" {
-			owner, _ = gitlabTeams[team.Name].ID().ToStringOutput().ApplyT(func(id string) int {
-				gid, _ := strconv.Atoi(id)
-				return gid
-			}).(pulumi.IntOutput)
-			break
-		}
+	owner, oErr := ownerNamespaceID(repository, gitlabTeams)
+	if oErr != nil {
+		log.Err(oErr).Msgf("[gitlab][repository] error determining the namespace: %s", repository.Name)
+		return nil, oErr
 	}
 
 	trueValue := true
@@ -107,4 +104,27 @@ func create(
 	createAccess(ctx, repository, repo, gitlabTeams)
 
 	return repo, nil
+}
+
+// ownerNamespaceID returns the ID of the owning GitLab group, which is the namespace of the repository.
+// repository: The configuration for the repository.
+// gitlabTeams: A map of GitLab teams (groups) for potential repository team associations.
+func ownerNamespaceID(
+	repository *repository.Config,
+	gitlabTeams map[string]*gitlab.Group,
+) (pulumi.IntOutput, error) {
+	for _, team := range repository.Teams {
+		glTeam, exists := gitlabTeams[team.Name]
+		if team.Role != "owner" || !exists {
+			continue
+		}
+
+		id, _ := glTeam.ID().ToStringOutput().ApplyT(func(id string) int {
+			gid, _ := strconv.Atoi(id)
+			return gid
+		}).(pulumi.IntOutput)
+		return id, nil
+	}
+
+	return pulumi.IntOutput{}, fmt.Errorf("repository %q has no gitlab owner team", repository.Name)
 }

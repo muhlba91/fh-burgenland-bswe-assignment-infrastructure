@@ -306,7 +306,7 @@ repositories:
     provider: gitlab
     teams:
       - name: group-d
-        role: developer
+        role: owner
     approvers: 2
     aws: true
     pulumi: false
