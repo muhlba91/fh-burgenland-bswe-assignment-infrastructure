@@ -66,6 +66,9 @@ jobs:
                 | if (.value | test("\n")) then error("multi-line value: \(.key)") else "\(.key)=\(.value)" end' \
             >> "$GITHUB_ENV"
 
+      # a refresh against an unreachable Harbor removes its resources from the state
+      - run: curl --fail --silent --show-error --max-time 10 --retry 3 --retry-all-errors --output /dev/null "$HARBOR_URL/api/v2.0/systeminfo"
+
       - uses: pulumi/auth-actions@273044cc19e63ea565285da8edd4e059126a0bdb # v2.1.2
         with:
           organization: muhlba91
@@ -137,6 +140,9 @@ jobs:
             | jq -r '.secrets | to_entries[]
                 | if (.value | test("\n")) then error("multi-line value: \(.key)") else "\(.key)=\(.value)" end' \
             >> "$GITHUB_ENV"
+
+      # a refresh against an unreachable Harbor removes its resources from the state
+      - run: curl --fail --silent --show-error --max-time 10 --retry 3 --retry-all-errors --output /dev/null "$HARBOR_URL/api/v2.0/systeminfo"
 
       - uses: pulumi/auth-actions@273044cc19e63ea565285da8edd4e059126a0bdb # v2.1.2
         with:
