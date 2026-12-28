@@ -214,16 +214,16 @@ repositories:
     harbor: true
     requiredChecks: []
   - name: group-b-frontend
-    enabled: false
+    enabled: true
     service: frontend
-    provider: none
+    provider: github
     teams:
       - name: group-b
         role: developer
-    approvers: 2
+    approvers: 1
     aws: true
     pulumi: false
-    terraform: false
+    terraform: true
     harbor: false
     requiredChecks: []
   - name: group-c-cpo
