@@ -3,7 +3,7 @@ module github.com/muhlba91/fh-burgenland-bswe-assignment-infrastructure
 go 1.27.5
 
 require (
-	github.com/muhlba91/pulumi-shared-library v0.0.0-20261229024654-1d2efe71cefb
+	github.com/muhlba91/pulumi-shared-library v0.0.0-20261229202430-41b5224ed884
 	github.com/pulumi/pulumi-aws/sdk/v7 v7.58.0
 	github.com/pulumi/pulumi-github/sdk/v6 v6.15.2
 	github.com/pulumi/pulumi-gitlab/sdk/v10 v10.6.0
